@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ហាងសូត្រខ្មែរ | ខោអាវប្រពៃណីខ្មែរ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Moul&family=Kantumruy+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f3ea;--surface:#fffdf7;--ink:#1c2340;--muted:#5d6480;--gold:#b8861f;--red:#a8283a;--line:#e2d9c3;--hero:#1c2340;--hero-ink:#f7f3ea;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12162b;--surface:#1b2140;--ink:#f1ecde;--muted:#a9afc9;--gold:#e0b24a;--red:#e2677a;--line:#2e3558;--hero:#0b0e1d;--hero-ink:#f1ecde;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12162b;--surface:#1b2140;--ink:#f1ecde;--muted:#a9afc9;--gold:#e0b24a;--red:#e2677a;--line:#2e3558;--hero:#0b0e1d;--hero-ink:#f1ecde;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Kantumruy Pro","Khmer OS Battambang","Noto Sans Khmer",sans-serif;line-height:1.8}
+.krama{height:14px;background:
+repeating-linear-gradient(90deg,var(--red) 0 14px,var(--hero-ink) 14px 28px),var(--red);
+background-image:linear-gradient(90deg,transparent 50%,rgba(0,0,0,.25) 50%),linear-gradient(0deg,var(--red) 0 4px,transparent 4px 10px,var(--red) 10px 14px);background-size:28px 100%,100% 100%;background-color:var(--hero-ink)}
+header.hero{background:var(--hero);color:var(--hero-ink);padding:56px 20px 64px}
+.wrap{max-width:1040px;margin:0 auto}
+nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:48px;gap:12px}
+.logo{font-family:Moul,serif;font-size:1.15rem;color:var(--gold)}
+.cartbtn{background:none;border:1.5px solid var(--gold);color:var(--hero-ink);padding:8px 16px;border-radius:999px;font:inherit;cursor:pointer}
+.cartbtn:focus-visible,.tab:focus-visible,.add:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+h1{font-family:Moul,serif;font-weight:400;font-size:clamp(1.7rem,5.5vw,3rem);line-height:1.7;margin:0 0 14px;max-width:16em}
+.hero p{max-width:34em;color:#d4d0c2;margin:0 0 26px;font-size:1.05rem}
+.cta{display:inline-block;background:var(--gold);color:#1c2340;text-decoration:none;font-weight:700;padding:12px 26px;border-radius:6px}
+section{padding:48px 20px}
+h2{font-family:Moul,serif;font-weight:400;font-size:1.4rem;margin:0 0 20px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.tab{background:var(--surface);color:var(--ink);border:1px solid var(--line);padding:6px 18px;border-radius:999px;font:inherit;cursor:pointer}
+.tab[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+.sw{height:170px;background:var(--bg-img);position:relative}
+.sw::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.07) 0 1px,transparent 1px 3px)}
+.info{padding:16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.info h3{margin:0;font-size:1.1rem}
+.info p{margin:0;color:var(--muted);font-size:.92rem;flex:1}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.price{font-weight:700;color:var(--red);font-size:1.15rem}
+.add{background:var(--ink);color:var(--bg);border:0;padding:8px 16px;border-radius:6px;font:inherit;cursor:pointer}
+.about{background:var(--surface);border-block:1px solid var(--line)}
+.about p{max-width:42em;margin:0 0 10px;color:var(--muted)}
+aside{position:fixed;top:0;right:0;bottom:0;width:min(380px,100%);background:var(--surface);color:var(--ink);border-left:1px solid var(--line);transform:translateX(100%);transition:transform .25s;padding:calc(20px + env(safe-area-inset-top,0px)) 20px calc(20px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;z-index:20}
+aside.open{transform:none}
+aside .head{display:flex;justify-content:space-between;align-items:center}
+aside h2{margin:0;font-size:1.1rem}
+.x{background:none;border:0;font-size:1.6rem;color:var(--ink);cursor:pointer}
+#items{flex:1;overflow:auto;margin:14px 0}
+.it{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);align-items:center}
+.qty button{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.total{display:flex;justify-content:space-between;font-weight:700;font-size:1.15rem;margin-bottom:12px}
+.order{background:var(--red);color:#fff;border:0;padding:12px;border-radius:6px;font:inherit;font-weight:700;cursor:pointer;width:100%}
+.msg{color:var(--muted)}
+footer{background:var(--hero);color:#b9bdd0;padding:30px 20px calc(30px + env(safe-area-inset-bottom,0px));text-align:center;font-size:.92rem}
+@media (prefers-reduced-motion:reduce){aside{transition:none}}
+</style>
+</head>
+<body>
+<div class="krama" aria-hidden="true"></div>
+<header class="hero"><div class="wrap">
+<nav><span class="logo">សូត្រខ្មែរ</span><button class="cartbtn" id="open">កន្ត្រក (<span id="cnt">0</span>)</button></nav>
+<h1>ខោអាវប្រពៃណីខ្មែរ ត្បាញដោយដៃ</h1>
+<p>សំពត់ហូល ក្រមា និងអាវសូត្រ ពីសិប្បករខេត្តតាកែវ និងសៀមរាប។ គ្រប់ដុំមានរចនាប័ទ្មតែមួយគត់។</p>
+<a class="cta" href="#shop">មើលទំនិញ</a>
+</div></header>
+
+<section id="shop"><div class="wrap">
+<h2>ទំនិញរបស់យើង</h2>
+<div class="tabs" role="group" aria-label="ចម្រាញ់ទំនិញ">
+<button class="tab" data-f="all" aria-pressed="true">ទាំងអស់</button>
+<button class="tab" data-f="w" aria-pressed="false">ស្ត្រី</button>
+<button class="tab" data-f="m" aria-pressed="false">បុរស</button>
+<button class="tab" data-f="a" aria-pressed="false">គ្រឿងបន្ថែម</button>
+</div>
+<div class="grid" id="grid"></div>
+</div></section>
+
+<section class="about"><div class="wrap">
+<h2>អំពីហាងយើង</h2>
+<p>យើងទិញផ្ទាល់ពីអ្នកត្បាញ ដើម្បីឱ្យតម្លៃយុត្តិធម៌ដល់សិប្បករ។ សូត្រទាំងអស់ជាសូត្រធម្មជាតិ ជ្រលក់ពណ៌ដោយថ្នាំធម្មជាតិ។</p>
+<p>ដឹកជញ្ជូនទូទាំងកម្ពុជា ២–៣ ថ្ងៃ។ ទូទាត់ពេលទទួលទំនិញ ឬតាម ABA / Wing។</p>
+</div></section>
+<footer>© ២០២៦ ហាងសូត្រខ្មែរ · សៀមរាប កម្ពុជា</footer>
+
+<aside id="cart" aria-label="កន្ត្រកទំនិញ">
+<div class="head"><h2>កន្ត្រករបស់អ្នក</h2><button class="x" id="close" aria-label="បិទ">×</button></div>
+<div id="items"></div>
+<div class="total"><span>សរុប</span><span id="sum">$0</span></div>
+<button class="order" id="order">បញ្ជាទិញ</button>
+<p class="msg" id="msg" role="status"></p>
+</aside>
+
+<script>
+var P=[
+{n:"សំពត់ហូល",d:"សំពត់សូត្រត្បាញជាលំនាំ ក្បាច់ហូលបុរាណ",p:48,c:"w",a:"#a8283a",b:"#d9a441"},
+{n:"សំពត់ផាមួង",d:"សូត្រពណ៌ភ្លឺថ្លា ស្លៀកក្នុងពិធីមង្គលការ",p:55,c:"w",a:"#1f5c6b",b:"#c9a24a"},
+{n:"អាវសូត្រស្ត្រី",d:"អាវទ្រនាប់ប្រពៃណី កាត់ដេរតាមខ្នាត",p:38,c:"w",a:"#7a2d62",b:"#e8c9a0"},
+{n:"អាវសូត្របុរស",d:"អាវក្បាច់សូត្រ សម្រាប់ពិធីបុណ្យ",p:42,c:"m",a:"#2a3a6e",b:"#b8861f"},
+{n:"ក្រមាកូនកាត់",d:"ក្រមាកប្បាសទន់ ក្បាច់ក្រឡាក្រហម",p:6,c:"a",a:"#a8283a",b:"#f7f3ea"},
+{n:"ក្រមាសូត្រ",d:"ក្រមាសូត្រស្រាល ប្រើជាកន្សែងកអាវ",p:14,c:"a",a:"#2f6b4f",b:"#f1ecde"}];
+var cart={},f="all",$=function(i){return document.getElementById(i)};
+function draw(){var h="";P.forEach(function(x,i){if(f!="all"&&x.c!=f)return;
+h+='<div class="card"><div class="sw" style="--bg-img:repeating-linear-gradient(45deg,'+x.a+' 0 10px,'+x.b+' 10px 14px),'+x.a+'"></div><div class="info"><h3>'+x.n+'</h3><p>'+x.d+'</p><div class="row"><span class="price">$'+x.p+'</span><button class="add" data-i="'+i+'">ដាក់ក្នុងកន្ត្រក</button></div></div></div>'});
+$("grid").innerHTML=h}
+function upd(){var h="",s=0,n=0;Object.keys(cart).forEach(function(i){var q=cart[i],x=P[i];s+=q*x.p;n+=q;
+h+='<div class="it"><div>'+x.n+'<br><small>$'+x.p+'</small></div><div class="qty"><button data-m="'+i+'" aria-label="ដក">−</button> '+q+' <button data-p="'+i+'" aria-label="បន្ថែម">+</button></div></div>'});
+$("items").innerHTML=h||'<p class="msg">កន្ត្រកទទេ។ ជ្រើសរើសទំនិញពីហាង។</p>';
+$("sum").textContent="$"+s;$("cnt").textContent=n}
+document.addEventListener("click",function(e){var t=e.target;
+if(t.dataset.i!==undefined){cart[t.dataset.i]=(cart[t.dataset.i]||0)+1;upd();$("msg").textContent=""}
+if(t.dataset.p!==undefined){cart[t.dataset.p]++;upd()}
+if(t.dataset.m!==undefined){if(--cart[t.dataset.m]<=0)delete cart[t.dataset.m];upd()}
+if(t.dataset.f){f=t.dataset.f;document.querySelectorAll(".tab").forEach(function(b){b.setAttribute("aria-pressed",b===t)});draw()}});
+$("open").onclick=function(){$("cart").classList.add("open")};
+$("close").onclick=function(){$("cart").classList.remove("open")};
+$("order").onclick=function(){$("msg").textContent=Object.keys(cart).length?"អរគុណ! យើងនឹងទាក់ទងអ្នកតាមទូរស័ព្ទ ដើម្បីបញ្ជាក់ការបញ្ជាទិញ។":"សូមជ្រើសរើសទំនិញជាមុនសិន។";if(Object.keys(cart).length){cart={};upd()}};
+draw();upd();
+</script>
+</body>
+</html>
